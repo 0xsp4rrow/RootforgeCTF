@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>RootForge CTF</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fx.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="hack.css">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <header>
+            <div class="logo"><img src="icon.jpg" alt="logo"><span>root<b>forge</b></span></div>
+            <nav>
+                <button id="t-home" aria-pressed="true">الرئيسية</button>
+                <button id="t-ch" aria-pressed="false">التحديات</button>
+                <button id="t-lb" aria-pressed="false">الترتيب</button>
+                <button id="t-wr" aria-pressed="false">Writeups</button>
+                <button id="t-tools" aria-pressed="false">التعليم</button>
+                <a class="navlink" href="about.html">About</a>
+            </nav>
+        </header>
+
+        <!-- ============ HOME ============ -->
+        <section id="v-home">
+            <div class="intro">
+                <div>
+                    <p class="tag">CTF بالعربي للمبتدئين</p>
+                    <h1>اتعلّم الاختراق بإيدك،<br><em>تحدي ورا تحدي</em></h1>
+                    <p class="lead">مفيش شرح نظري كتير. تحديات صغيرة، تحلها، تاخد نقطك، وتفهم وانت بتجرّب.</p>
+                    <div class="actions"><a class="btn primary" href="#ch">ابدأ أول تحدي</a><a class="btn"
+                            href="#tools">اتعرف على الأدوات</a></div>
+                </div>
+                <div class="term" dir="ltr" aria-label="مثال على حل تحدي">
+                    <div class="term-bar">rootforge ~ example</div>
+                    <pre><span class="p">$</span> echo 'UkZ7aGl9' | base64 -d
+<span class="f">RF{hi}</span>
+<span class="p">$</span> submit 'RF{hi}'
+<span class="ok">[+] correct</span>
+<span class="p">$</span> <span class="cur"></span></pre>
+                </div>
+            </div>
+
+            <h2>ازاي تلعب؟</h2>
+            <ol class="steps">
+                <li><b>اختار تحدي</b><span>من قسم التحديات، وابدأ بالسهل.</span></li>
+                <li><b>حلّه</b><span>ولو وقفت، افتح التلميح أو صفحة الأداة.</span></li>
+                <li><b>ابعت الـ flag</b><span>بالشكل <code>RF{...}</code></span></li>
+                <li><b>خد نقطك</b><span>وشوف ترتيبك في اللوحة.</span></li>
+            </ol>
+
+            <h2>هتتعلم ايه؟</h2>
+            <div class="cards">
+                <div class="card"><b>Crypto</b>
+                    <p>تفك Base64 و Caesar و XOR</p>
+                </div>
+                <div class="card"><b>Web</b>
+                    <p>تلاقي اللي المطور سابه في الكود</p>
+                </div>
+                <div class="card"><b>Reverse</b>
+                    <p>تفهم البرنامج بيعمل ايه من غير سورس</p>
+                </div>
+                <div class="card"><b>Forensics</b>
+                    <p>تقرا البايتات وتطلع منها معلومة</p>
+                </div>
+                <div class="card"><b>OSINT</b>
+                    <p>تجمع معلومات من الانترنت بذكاء</p>
+                </div>
+                <div class="card"><b>General</b>
+                    <p>أسئلة سريعة في Linux والشبكات</p>
+                </div>
+            </div>
+
+            <div class="cta">
+                <div>
+                    <h2>مش عارف تبدأ منين؟</h2>
+                    <p>افتح تحدي "الطَّرقة الأولى"، 50 نقطة ومن غير تسجيل.</p>
+                </div><a class="btn primary" href="#ch">روح للتحديات</a>
+            </div>
+        </section>
+
+        <!-- ============ CHALLENGES ============ -->
+        <section id="v-ch" hidden>
+            <h1>التحديات</h1>
+            <p class="mute">حل التحدي، ابعت الـ flag بالشكل <bdi dir="ltr">RF{...}</bdi>، وخد نقطك.</p>
+
+            <div class="filters" id="filters">
+                <button data-cat="all" class="active">All</button>
+                <button data-cat="Crypto">Crypto</button>
+                <button data-cat="Web">Web</button>
+                <button data-cat="Reverse">Reverse</button>
+                <button data-cat="Forensics">Forensics</button>
+                <button data-cat="OSINT">OSINT</button>
+                <button data-cat="General">General</button>
+            </div>
+
+            <div class="stats">
+                <div>نقطك <strong id="pts">0</strong></div>
+                <div>المحلول <strong id="cnt">0</strong></div>
+                <div>ترتيبك <strong id="rank">-</strong></div>
+            </div>
+
+            <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+            <div id="grid" class="grid"></div>
+            <p id="empty" class="mute" hidden>مفيش تحديات في القسم ده لسه.</p>
+        </section>
+
+        <!-- ============ LEADERBOARD ============ -->
+        <section id="v-lb" hidden>
+            <h1>الترتيب</h1>
+            <div class="lb-input"><label for="nick">اسمك في اللوحة </label><input id="nick" maxlength="20"
+                    placeholder="أنت"></div>
+            <div id="podium" class="podium"></div>
+            <ol id="rows" class="ranks"></ol>
+            <p class="mute">دي نسخة تجريبية: باقي اللاعبين أمثلة مش ناس حقيقيين، وتقدمك متسجل في المتصفح ده بس.</p>
+        </section>
+
+        <!-- ============ WRITEUPS ============ -->
+        <section id="v-wr" hidden>
+            <h1>Writeups</h1>
+            <p class="mute">هنا هننزل شرح كل تحدي بعد ما تحله، خطوة خطوة.</p>
+            <div id="writeups-grid" class="grid"></div>
+        </section>
+
+        <!-- ============ TOOLS ============ -->
+        <section id="v-tools" hidden>
+            <h1>التعليم</h1>
+            <p class="mute">اختار انت عايز تتعلم ايه.</p>
+            <div class="filters" id="subtabs">
+                <button data-sub="paths" class="active">المسارات</button>
+                <button data-sub="tools">Tools</button>
+                <button data-sub="net">الشبكات</button>
+                <button data-sub="linux">Linux</button>
+                <button data-sub="web">Web</button>
+            </div>
+            <div id="learn-paths" class="grid" data-panel="paths"></div>
+            <div id="tools-grid" class="grid" data-panel="tools" hidden></div>
+            <div id="learn-net" class="grid" data-panel="net" hidden></div>
+            <div id="learn-linux" class="grid" data-panel="linux" hidden></div>
+            <div id="learn-web" class="grid" data-panel="web" hidden></div>
+        </section>
+
+        <footer>RootForge · اتدرّب بس على اللي معاك إذن عليه</footer>
+    </div>
+    <script src="app.js"></script>
+    <script src="hack.js"></script>
+</body>
+
+</html>

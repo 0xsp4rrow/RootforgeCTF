@@ -1,0 +1,50 @@
+[
+  {
+    "id": "p1",
+    "group": "paths",
+    "title": "مسار المبتدئ",
+    "cat": "General",
+    "file": "assets/learn/path-beginner.html",
+    "desc": "من الصفر لأول flag"
+  },
+  {
+    "id": "p2",
+    "group": "paths",
+    "title": "مسار Web",
+    "cat": "Web",
+    "file": "assets/learn/path-web.html",
+    "desc": "تفهم المواقع وتختبرها"
+  },
+  {
+    "id": "n1",
+    "group": "net",
+    "title": "أساسيات الشبكات",
+    "cat": "Network",
+    "file": "assets/learn/networks.html",
+    "desc": "IP وبورتات وبروتوكولات"
+  },
+  {
+    "id": "l1",
+    "group": "linux",
+    "title": "أساسيات Linux",
+    "cat": "General",
+    "file": "assets/learn/linux.html",
+    "desc": "الملفات والصلاحيات والبحث"
+  },
+  {
+    "id": "w1",
+    "group": "web",
+    "title": "ثغرة XSS",
+    "cat": "Web",
+    "file": "assets/learn/web/sqli.html",
+    "desc": "الأنواع والاختبار والحماية"
+  },
+  {
+    "id": "w2",
+    "group": "web",
+    "title": "ثغرة SQL Injection",
+    "cat": "Web",
+    "file": "assets/learn/web/sqli.html",
+    "desc": "التخطي و UNION والحماية"
+  }
+]

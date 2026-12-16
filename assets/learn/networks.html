@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أساسيات الشبكات - RootForge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b1926;--card:#252233;--fg:#f5f5f7;--mute:#a5a1b8;--line:#3a3650;--heat:#ff7a29;--code:#13111c;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif}
+.wrap{max-width:860px;margin:auto;padding:24px 16px 48px}a{color:var(--heat);text-decoration:none}
+header{border-bottom:3px solid var(--heat);padding-bottom:12px}h1{margin:8px 0 0;font-size:1.9rem}header p{margin:0;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav a{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:2px 10px;color:var(--fg);font-size:.9rem}nav a:hover,nav a:focus-visible{border-color:var(--heat);color:var(--heat)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 16px 14px;margin-top:16px}h2{color:var(--heat);font-size:1.25rem}
+pre,code{direction:ltr;background:var(--code);border-radius:4px;font-family:var(--mono);font-size:.85rem}code{unicode-bidi:isolate;padding:2px 6px}
+pre{text-align:left;padding:12px;overflow-x:auto}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500}
+.warn{border:1px solid var(--heat);border-radius:6px;padding:10px 12px}summary{cursor:pointer;margin:8px 0}
+</style>
+<link rel="stylesheet" href="../../hack.css">
+</head>
+<body>
+<div class="wrap">
+<header><a href="../../index.html#tools">← رجوع للتعليم</a><h1>أساسيات الشبكات</h1><p>اللي محتاجه قبل أي اختراق</p></header>
+<nav><a href="#ip">عنوان IP</a><a href="#ports">البورتات</a><a href="#tcp">TCP و UDP</a><a href="#proto">بروتوكولات مهمة</a><a href="#osi">طبقات OSI</a><a href="#cmd">أوامر</a></nav>
+<section id="ip"><h2>عنوان IP</h2><p>عنوان الجهاز على الشبكة. العناوين الخاصة:</p><pre>10.0.0.0/8
+172.16.0.0/12
+192.168.0.0/16</pre><p><code>127.0.0.1</code> هو جهازك نفسه. شبكة <code>/24</code> فيها 254 عنوان للأجهزة.</p></section>
+<section id="ports"><h2>البورتات</h2><div class="tw"><table><thead><tr><th>البورت</th><th>الخدمة</th></tr></thead><tbody><tr><td><code>22</code></td><td>SSH</td></tr><tr><td><code>53</code></td><td>DNS</td></tr><tr><td><code>80</code></td><td>HTTP</td></tr><tr><td><code>443</code></td><td>HTTPS</td></tr><tr><td><code>445</code></td><td>SMB</td></tr></tbody></table></div></section>
+<section id="tcp"><h2>TCP و UDP</h2><p><b>TCP</b> بيتأكد إن البيانات وصلت، وبيبدأ بمصافحة: SYN ثم SYN-ACK ثم ACK. <b>UDP</b> أسرع ومن غير تأكيد.</p></section>
+<section id="proto"><h2>بروتوكولات مهمة</h2><div class="tw"><table><thead><tr><th>البروتوكول</th><th>وظيفته</th></tr></thead><tbody><tr><td><code>DNS</code></td><td>من اسم الموقع للـ IP</td></tr><tr><td><code>DHCP</code></td><td>بيوزع العناوين أوتوماتيك</td></tr><tr><td><code>ARP</code></td><td>من الـ IP للـ MAC في الشبكة المحلية</td></tr></tbody></table></div></section>
+<section id="osi"><h2>طبقات OSI</h2><p>Physical، Data Link، Network (الراوتر)، Transport (TCP وUDP)، Session، Presentation، Application.</p></section>
+<section id="cmd"><h2>أوامر</h2><div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل ايه</th></tr></thead><tbody><tr><td><code>ip a</code></td><td>عناوينك</td></tr><tr><td><code>ip route</code></td><td>الـ gateway</td></tr><tr><td><code>ping -c 4 &lt;host&gt;</code></td><td>هل الجهاز بيرد</td></tr><tr><td><code>ss -tulpn</code></td><td>البورتات المفتوحة عندك</td></tr><tr><td><code>dig &lt;domain&gt;</code></td><td>سؤال DNS</td></tr></tbody></table></div></section>
+</div>
+<script src="../../hack.js"></script>
+</body>
+</html>

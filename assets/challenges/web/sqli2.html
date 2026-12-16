@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عايز الأدمن</title>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#1b1926;color:#f5f5f7;font:16px/1.8 system-ui,sans-serif}main{max-width:640px;margin:32px auto;padding:0 16px}.box{background:#252233;border:1px solid #3a3650;border-top:3px solid #ff7a29;border-radius:10px;padding:20px}h1{color:#ff7a29;font-size:1.4rem;margin:0 0 8px}input,button{font:inherit;width:100%;margin-top:10px;padding:8px 12px;border-radius:6px;border:1px solid #3a3650;background:#13111c;color:#f5f5f7}button{background:#ff7a29;color:#1b1926;font-weight:700;cursor:pointer}pre{background:#13111c;border-radius:6px;padding:10px;overflow-x:auto;font-size:.85rem;text-align:left}iframe{width:100%;height:150px;border:1px dashed #3a3650;border-radius:6px;margin-top:12px}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{border:1px solid #3a3650;padding:4px 8px;text-align:left;overflow-wrap:anywhere}#flag{color:#4ade80;font:700 1.05rem monospace;direction:ltr;text-align:center;overflow-wrap:anywhere}#m{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main><div class="box">
+<h1>عايز الأدمن</h1>
+<p>لازم تدخل كـ <b dir="ltr">admin</b> بالذات. وفيه فلتر بيمنع كلمة <b dir="ltr">OR</b>.</p>
+<form id="f"><input id="u" dir="ltr" autocomplete="off" placeholder="username"><input id="p" dir="ltr" autocomplete="off" placeholder="password"><button>دخول</button></form>
+<p>الاستعلام اللي اتنفذ:</p><pre id="sql" dir="ltr"></pre>
+<p id="m" dir="auto"></p>
+<p id="flag"></p>
+</div></main>
+<script>
+function lex(s){
+  const re=/\s+|--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|'(?:[^']|'')*'|\d+|[A-Za-z_]\w*|!=|<>|[=<>(),*;]/y, out=[];
+  while(re.lastIndex<s.length){
+    const at=re.lastIndex, m=re.exec(s);
+    if(!m) throw Error('unrecognized token near "'+s.slice(at,at+12)+'"');
+    const t=m[0];
+    if(/^\s|^--|^\/\*/.test(t)) continue;
+    if(t[0]==="'") out.push({s:t.slice(1,-1).replace(/''/g,"'")});
+    else if(/^\d/.test(t)) out.push({n:+t});
+    else out.push({w:t});
+  }
+  return out;
+}
+function query(sql,db){
+  const T=lex(sql); let i=0;
+  const is=w=>T[i]&&T[i].w&&T[i].w.toUpperCase()===w;
+  const eat=w=>is(w)&&++i>0;
+  const fail=()=>{throw Error('syntax error near "'+(T[i]?(T[i].w??T[i].s??T[i].n):'end of query')+'"')};
+  const need=w=>{if(!eat(w))fail()};
+  const truth=v=>parseFloat(v)!==0&&!isNaN(parseFloat(v));
+  const like=(a,p)=>RegExp('^'+String(p).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'[\\s\\S]*').replace(/_/g,'[\\s\\S]')+'$','i').test(a);
+  function prim(){
+    const t=T[i]; if(!t) fail();
+    if('s' in t){i++;return()=>t.s}
+    if('n' in t){i++;return()=>t.n}
+    if(eat('(')){const e=or();need(')');return e}
+    if(eat('NULL'))return()=>null;
+    if(!/^[A-Za-z_]/.test(t.w)||/^(SELECT|FROM|WHERE|UNION|AND|OR|ORDER|LIMIT)$/i.test(t.w)) fail();
+    i++; const c=t.w.toLowerCase();
+    return r=>{if(!r||!(c in r))throw Error('no such column: '+c);return r[c]};
+  }
+  function cmp(){
+    const a=prim(), op=['=','!=','<>','<','>','LIKE'].find(o=>is(o));
+    if(!op) return a; i++; const b=prim();
+    return r=>{const x=a(r),y=b(r);
+      return +(op==='='?x===y:op==='<'?x<y:op==='>'?x>y:op==='LIKE'?like(x,y):x!==y)};
+  }
+  function not(){if(eat('NOT')){const e=not();return r=>+!truth(e(r))}return cmp()}
+  function and(){let a=not();while(eat('AND')){const x=a,y=not();a=r=>+(truth(x(r))&&truth(y(r)))}return a}
+  function or(){let a=and();while(eat('OR')){const x=a,y=and();a=r=>+(truth(x(r))||truth(y(r)))}return a}
+  function select(){
+    need('SELECT'); const items=[];
+    do{items.push(eat('*')?'*':prim())}while(eat(','));
+    let rows=[null], cols=[];
+    if(eat('FROM')){
+      const name=((T[i]||{}).w||'').toLowerCase(); if(!name) fail(); i++;
+      if(!Object.hasOwn(db,name)) throw Error('no such table: '+name);
+      rows=db[name].rows; cols=db[name].cols;
+    }
+    const where=eat('WHERE')?or():null;
+    const probe=Object.fromEntries(cols.map(c=>[c,'']));
+    items.forEach(f=>f!=='*'&&f(probe)); if(where) where(probe);
+    const out=rows.filter(r=>!where||truth(where(r))).map(r=>items.flatMap(f=>f==='*'?cols.map(c=>r[c]):[f(r)]));
+    out.width=items.reduce((n,f)=>n+(f==='*'?cols.length:1),0);
+    return out;
+  }
+  let res=select();
+  while(eat('UNION')){
+    eat('ALL'); const next=select();
+    if(next.width!==res.width) throw Error('SELECTs to the left and right of UNION do not have the same number of result columns');
+    res=Object.assign(res.concat(next),{width:res.width});
+  }
+  if(eat('ORDER')){need('BY'); const n=(T[i]||{}).n; if(n===undefined) fail(); i++;
+    if(n<1||n>res.width) throw Error('ORDER BY term out of range - should be between 1 and '+res.width);
+    res.sort((a,b)=>String(a[n-1]).localeCompare(String(b[n-1])));
+  }
+  if(eat('LIMIT')){const n=(T[i]||{}).n; if(n===undefined) fail(); i++; res=res.slice(0,n)}
+  eat(';'); if(i<T.length) fail();
+  return res;
+}
+const $=id=>document.getElementById(id);
+const USERS={cols:['name','pass','role'],rows:[{name:'guest',pass:'guest123',role:'user'},{name:'admin',pass:'S3cr3t!x9Lq',role:'admin'}]};
+const FLAG='UkZ7Y29tbWVudHNfY3V0X3RoZV9jaGVja30=';
+$('f').onsubmit=e=>{
+  e.preventDefault(); const u=$('u').value, p=$('p').value; $('flag').textContent=''; $('sql').textContent='';
+  if(/\bor\b/i.test(u+' '+p)){$('m').textContent='ممنوع: OR';return}
+  const sql="SELECT * FROM users WHERE name='"+u+"' AND pass='"+p+"'"; $('sql').textContent=sql;
+  try{
+    const r=query(sql,{users:USERS});
+    if(!r.length){$('m').textContent='اسم المستخدم أو كلمة السر غلط';return}
+    $('m').textContent='دخلت كـ '+r[0][0]; if(r[0][0]==='admin') $('flag').textContent=atob(FLAG); else $('m').textContent+='، محتاجين admin';
+  }catch(x){$('m').textContent='SQL error: '+x.message}
+};
+</script>
+</body>
+</html>

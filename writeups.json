@@ -1,0 +1,11 @@
+[
+  {
+    "id": "htb-meow",
+    "title": "Meow - Hack The Box",
+    "lab": "Meow",
+    "cat": "HTB",
+    "author": "Sparrow",
+    "file": "assets/writeups/meow.html",
+    "desc": "ازاي تجيب الـ User والـ Root"
+  }
+]

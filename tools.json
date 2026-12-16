@@ -1,0 +1,37 @@
+[
+  {
+    "id": "t1",
+    "title": "اداة Nmap",
+    "cat": "Network",
+    "file": "assets/learn/tools/nmap.html",
+    "desc": "ازاي تعمل سكان وتطلع البورتات المفتوحة"
+  },
+  {
+    "id": "t2",
+    "title": "اداة strings",
+    "cat": "Forensics",
+    "file": "assets/learn/tools/strings.html",
+    "desc": "ازاي تطلع النصوص من اي ملف"
+  },
+  {
+    "id": "t3",
+    "title": "اداة CyberChef",
+    "cat": "Crypto",
+    "file": "assets/learn/tools/cyberchef.html",
+    "desc": "ازاي تفك وتحول البيانات من المتصفح"
+  },
+  {
+    "id": "t4",
+    "title": "اداة Gobuster",
+    "cat": "Web",
+    "file": "assets/learn/tools/gobuster.html",
+    "desc": "ازاي تلاقي الصفحات المخفية"
+  },
+  {
+    "id": "t5",
+    "title": "اداة Metasploit",
+    "cat": "Exploitation",
+    "file": "assets/learn/tools/metasploit.html",
+    "desc": "الأساسيات على لاب آمن"
+  }
+]
