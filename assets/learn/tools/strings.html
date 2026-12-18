@@ -1,303 +1,1201 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>strings - RootForge</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#1b1926;--card:#252233;--fg:#f5f5f7;--mute:#a5a1b8;--line:#3a3650;--heat:#ff7a29;--code:#13111c;--mono:'JetBrains Mono',monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 'IBM Plex Sans Arabic',system-ui,sans-serif}
-.wrap{max-width:860px;margin:auto;padding:24px 16px 48px}a{color:var(--heat);text-decoration:none}
-header{border-bottom:3px solid var(--heat);padding-bottom:12px}h1{margin:8px 0 0;font-size:1.9rem}header p{margin:0;color:var(--mute)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav a{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:2px 10px;color:var(--fg);font-size:.9rem}nav a:hover,nav a:focus-visible{border-color:var(--heat);color:var(--heat)}
-section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 16px 14px;margin-top:16px}h2{color:var(--heat);font-size:1.25rem}
-pre,code{direction:ltr;background:var(--code);border-radius:4px;font-family:var(--mono);font-size:.85rem}code{unicode-bidi:isolate;padding:2px 6px}
-pre{text-align:left;padding:12px;overflow-x:auto}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500}
-.warn{border:1px solid var(--heat);border-radius:6px;padding:10px 12px}summary{cursor:pointer;margin:8px 0}
-</style>
-<style>
-/* shared hacker look, loaded after each page's own styles */
-html{scroll-behavior:smooth}
-body{overflow-x:clip}
-#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.18;pointer-events:none}
-#progress{position:fixed;top:0;right:0;height:3px;width:0;background:var(--heat);box-shadow:0 0 12px var(--heat);z-index:20}
-#boot{position:fixed;inset:0;background:var(--code);z-index:30;direction:ltr;text-align:left;padding:10vh 8vw;font:700 clamp(.85rem,3vw,1.1rem)/2 var(--mono);color:var(--heat);white-space:pre-wrap;cursor:pointer;transition:opacity .4s,visibility .4s}
-#boot.off{opacity:0;visibility:hidden}
-.glitch{position:relative;width:fit-content;max-width:100%;text-shadow:0 0 20px #ff7a2955}
-.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
-.glitch::before{color:var(--fg);animation:g1 4s infinite steps(1)}
-.glitch::after{color:var(--ok,#4ade80);animation:g2 4s infinite steps(1)}
-header nav a.navlink,header nav button,.wrap>nav a,.btn,.filters button{clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);border-radius:0;transition:background .2s,color .2s,translate .2s}
-header nav>*:hover,.wrap>nav a:hover,.btn:hover{translate:0 -2px}
-.card,.tile,a.doc,blockquote,.cta,.steps li,.pane{transition:border-color .3s,box-shadow .3s,translate .25s}
-.card:hover,.tile:hover,a.doc:hover,blockquote:hover,.pane:hover{border-color:var(--heat);box-shadow:0 0 28px #ff7a2933}
-.card:hover{translate:0 -4px}
-.tile,a.doc,.card{border-radius:8px}
-.tile::before,a.doc>.glyph::after{content:""}
-.tile::before{display:block;height:10px;width:46px;background:radial-gradient(circle 5px at 5px 5px,var(--heat) 98%,transparent),radial-gradient(circle 5px at 23px 5px,var(--line) 98%,transparent),radial-gradient(circle 5px at 41px 5px,var(--line) 98%,transparent)}
-.intro .term{border-color:var(--heat);box-shadow:0 0 34px #ff7a2933}
-.in-view{animation:reveal .6s cubic-bezier(.2,.8,.2,1)}
-/* tool and lesson pages */
-.wrap>section.pane{padding:0;background:#252233ee;border:1px solid var(--line);border-radius:10px;margin-top:28px;scroll-margin-top:70px}
-.bar{direction:ltr;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:8px 14px;font:.75rem var(--mono);color:var(--mute)}
-.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bar i:first-child{background:var(--heat)}
-.bar span{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
-.pane>.in{padding:4px 18px 18px}
-.pane h2::before{content:"> ";font-family:var(--mono)}
-.wrap>nav{position:sticky;top:3px;z-index:4;flex-wrap:nowrap;overflow-x:auto;background:var(--bg);padding:10px 0}
-.wrap>nav a{flex:none}.wrap>nav a.on{background:var(--heat);color:var(--bg);font-weight:700}
-.pane pre{position:relative;padding-top:36px;border-left:3px solid var(--heat);white-space:pre;word-break:normal}
-.copy{position:absolute;top:6px;right:6px;font:.7rem var(--mono);background:var(--card);color:var(--heat);border:1px solid var(--line);border-radius:4px;cursor:pointer;padding:2px 10px}
-.pane tbody tr{transition:background .2s,translate .2s}.pane tbody tr:hover{background:#ff7a291f;translate:-6px 0}
-.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:center;padding:24px 0}
-.demo>*{min-width:0}
-.radar{width:min(100%,240px);aspect-ratio:1;border-radius:50%;justify-self:center;position:relative;border:2px solid var(--heat);overflow:hidden;box-shadow:0 0 40px #ff7a2933;background:repeating-radial-gradient(circle,transparent 0 37px,#ff7a2940 38px 39px),var(--code)}
-.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 290deg,#ff7a2999 360deg);animation:spin 3s linear infinite}
-.shell{background:var(--code);border:1px solid var(--heat);border-radius:10px;direction:ltr;text-align:left;padding:14px 16px;font:.85rem/1.9 var(--mono);min-height:9.5em;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 0 30px #ff7a2922}
-.shell small{color:var(--mute)}
-.cur{display:inline-block;width:.6em;height:1.1em;background:var(--heat);vertical-align:middle;animation:blink 1s steps(1) infinite}
-@keyframes g1{0%,92%,100%{opacity:0}93%{opacity:.8;translate:-5px 2px;clip-path:inset(0 0 60% 0)}96%{opacity:.8;translate:4px -2px;clip-path:inset(55% 0 0 0)}}
-@keyframes g2{0%,93%,100%{opacity:0}94%{opacity:.7;translate:5px 0;clip-path:inset(40% 0 30% 0)}97%{opacity:.7;translate:-4px 1px;clip-path:inset(10% 0 70% 0)}}
-@keyframes spin{to{rotate:360deg}}
-@keyframes blink{50%{opacity:0}}
-@keyframes reveal{from{opacity:0;translate:0 36px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#rain,#boot{display:none}}
-</style>
-<style>
-/* one identity per tool page: its own stage and its own section style */
-.stage{margin:24px 0;background:var(--code);border:1px solid var(--heat);border-radius:12px;padding:16px;direction:ltr;font:.85rem/1.7 var(--mono);box-shadow:0 0 34px #ff7a2922;min-width:0}
-.stage .note{color:var(--mute);font-size:.72rem;display:block;margin-bottom:8px}
-.on-hit{color:var(--bg)!important;background:var(--heat)!important;box-shadow:0 0 14px var(--heat)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>strings - RootForge</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #1b1926;
+      --card: #252233;
+      --fg: #f5f5f7;
+      --mute: #a5a1b8;
+      --line: #3a3650;
+      --heat: #ff7a29;
+      --code: #13111c;
+      --mono: 'JetBrains Mono', monospace
+    }
 
-/* nmap: radar + port map, HUD corners */
-.t-nmap .hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;align-items:center}
-.ports{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.ports span{border:1px solid var(--line);text-align:center;padding:6px 0;color:var(--mute);transition:.3s;font-size:.75rem}
-.t-nmap .wrap>section.pane{border-radius:0;border-color:transparent;background:
- linear-gradient(var(--heat),var(--heat)) top left/22px 2px,linear-gradient(var(--heat),var(--heat)) top left/2px 22px,
- linear-gradient(var(--heat),var(--heat)) bottom right/22px 2px,linear-gradient(var(--heat),var(--heat)) bottom right/2px 22px,#252233ee;background-repeat:no-repeat}
+    * {
+      box-sizing: border-box
+    }
 
-/* strings: hex dump, sections as file offsets */
-.dump{white-space:pre;overflow-x:auto;color:var(--mute);font-size:clamp(.62rem,2.6vw,.85rem)}
-.dump b{font-weight:400;border-radius:2px;transition:.3s}
-.t-strings .wrap>section.pane{border-radius:0;border:0;border-left:4px solid var(--heat);background:repeating-linear-gradient(transparent 0 27px,#ffffff06 27px 28px),#201e2c}
-.t-strings .bar{border-bottom-style:dashed;color:var(--heat)}.t-strings .bar i{display:none}
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.8 'IBM Plex Sans Arabic', system-ui, sans-serif
+    }
 
-/* cyberchef: recipe pipeline */
-.pipe{display:flex;flex-direction:column;align-items:center;gap:0}
-.pipe .box{width:100%;max-width:520px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-align:center;background:var(--card);overflow-wrap:anywhere;transition:.3s;min-height:2.9em}
-.pipe .op{width:auto;min-width:200px;border:2px dashed var(--heat);color:var(--heat);font-weight:700}
-.wire{width:3px;height:26px;background:repeating-linear-gradient(var(--heat) 0 6px,transparent 6px 12px);animation:flow .6s linear infinite}
-.t-cyberchef main,.t-cyberchef .wrap{counter-reset:step}
-.t-cyberchef .wrap>.pane{counter-increment:step;position:relative;border-radius:22px;overflow:visible;margin-top:46px}
-.t-cyberchef .wrap>.pane::before{content:"";position:absolute;top:-46px;left:50%;width:3px;height:46px;background:repeating-linear-gradient(var(--heat) 0 6px,transparent 6px 12px);animation:flow .6s linear infinite}
-.t-cyberchef .bar{justify-content:center}.t-cyberchef .bar i{display:none}
-.t-cyberchef .bar span::before{content:"step " counter(step) " · ";color:var(--heat)}
+    .wrap {
+      max-width: 860px;
+      margin: auto;
+      padding: 24px 16px 48px
+    }
 
-/* gobuster: brute force tree */
-.words{color:var(--mute);height:1.8em;overflow:hidden}.words em{color:var(--fg);font-style:normal}
-.tree{list-style:none;margin:10px 0 0;padding:0;min-height:11em}
-.tree li{animation:found .4s ease-out}.tree li::before{content:"├── ";color:var(--line)}.tree li b{color:var(--ok)}
-.meter{height:6px;background:var(--card);margin-top:8px}.meter i{display:block;height:100%;width:0;background:var(--heat)}
-.t-gobuster .wrap>.pane{position:relative;overflow:visible;margin-inline-start:26px;border-radius:4px}
-.t-gobuster .wrap>.pane::before{content:"";position:absolute;top:-30px;bottom:calc(100% - 20px);right:-18px;width:18px;border-right:2px solid var(--heat);border-bottom:2px solid var(--heat);height:50px}
-.t-gobuster .bar i{display:none}.t-gobuster .bar span::before{content:"/";color:var(--heat)}
+    a {
+      color: var(--heat);
+      text-decoration: none
+    }
 
-/* metasploit: lab attack diagram + console */
-.net{display:flex;align-items:center;gap:8px}
-.node{flex:none;width:clamp(76px,22vw,120px);border:2px solid var(--heat);border-radius:10px;text-align:center;padding:12px 4px;background:var(--card);transition:.3s;font-size:.75rem}
-.node strong{display:block;font-size:1.4rem;color:var(--heat)}
-.link{flex:1;height:2px;background:var(--line);position:relative;min-width:0}
-.link i{position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--heat);box-shadow:0 0 12px var(--heat);animation:packet 1.4s linear infinite}
-.log{margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:10.5em}
-.t-metasploit .wrap>section.pane{border-radius:0;border:1px solid var(--line);border-top:3px solid var(--heat);background:#13111cf2}
-.t-metasploit .bar i{display:none}.t-metasploit .bar span::before{content:"msf6 > ";color:var(--heat)}
-.t-metasploit .win h2::before,.t-metasploit .pane h2::before{content:"[*] "}
+    header {
+      border-bottom: 3px solid var(--heat);
+      padding-bottom: 12px
+    }
 
-@keyframes flow{to{background-position:0 12px}}
-@keyframes found{from{opacity:0;translate:-20px 0}}
-@keyframes packet{from{left:0}to{left:calc(100% - 12px)}}
-</style>
+    h1 {
+      margin: 8px 0 0;
+      font-size: 1.9rem
+    }
+
+    header p {
+      margin: 0;
+      color: var(--mute)
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0
+    }
+
+    nav a {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 10px;
+      color: var(--fg);
+      font-size: .9rem
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      border-color: var(--heat);
+      color: var(--heat)
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 16px 14px;
+      margin-top: 16px
+    }
+
+    h2 {
+      color: var(--heat);
+      font-size: 1.25rem
+    }
+
+    pre,
+    code {
+      direction: ltr;
+      background: var(--code);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: .85rem
+    }
+
+    code {
+      unicode-bidi: isolate;
+      padding: 2px 6px
+    }
+
+    pre {
+      text-align: left;
+      padding: 12px;
+      overflow-x: auto
+    }
+
+    .tw {
+      overflow-x: auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    th,
+    td {
+      text-align: right;
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top
+    }
+
+    th {
+      color: var(--mute);
+      font-weight: 500
+    }
+
+    .warn {
+      border: 1px solid var(--heat);
+      border-radius: 6px;
+      padding: 10px 12px
+    }
+
+    summary {
+      cursor: pointer;
+      margin: 8px 0
+    }
+  </style>
+  <style>
+    /* shared hacker look, loaded after each page's own styles */
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      overflow-x: clip
+    }
+
+    #rain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: .18;
+      pointer-events: none
+    }
+
+    #progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0;
+      background: var(--heat);
+      box-shadow: 0 0 12px var(--heat);
+      z-index: 20
+    }
+
+    #boot {
+      position: fixed;
+      inset: 0;
+      background: var(--code);
+      z-index: 30;
+      direction: ltr;
+      text-align: left;
+      padding: 10vh 8vw;
+      font: 700 clamp(.85rem, 3vw, 1.1rem)/2 var(--mono);
+      color: var(--heat);
+      white-space: pre-wrap;
+      cursor: pointer;
+      transition: opacity .4s, visibility .4s
+    }
+
+    #boot.off {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    .glitch {
+      position: relative;
+      width: fit-content;
+      max-width: 100%;
+      text-shadow: 0 0 20px #ff7a2955
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-t);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .glitch::before {
+      color: var(--fg);
+      animation: g1 4s infinite steps(1)
+    }
+
+    .glitch::after {
+      color: var(--ok, #4ade80);
+      animation: g2 4s infinite steps(1)
+    }
+
+    header nav a.navlink,
+    header nav button,
+    .wrap>nav a,
+    .btn,
+    .filters button {
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      border-radius: 0;
+      transition: background .2s, color .2s, translate .2s
+    }
+
+    header nav>*:hover,
+    .wrap>nav a:hover,
+    .btn:hover {
+      translate: 0 -2px
+    }
+
+    .card,
+    .tile,
+    a.doc,
+    blockquote,
+    .cta,
+    .steps li,
+    .pane {
+      transition: border-color .3s, box-shadow .3s, translate .25s
+    }
+
+    .card:hover,
+    .tile:hover,
+    a.doc:hover,
+    blockquote:hover,
+    .pane:hover {
+      border-color: var(--heat);
+      box-shadow: 0 0 28px #ff7a2933
+    }
+
+    .card:hover {
+      translate: 0 -4px
+    }
+
+    .tile,
+    a.doc,
+    .card {
+      border-radius: 8px
+    }
+
+    .tile::before,
+    a.doc>.glyph::after {
+      content: ""
+    }
+
+    .tile::before {
+      display: block;
+      height: 10px;
+      width: 46px;
+      background: radial-gradient(circle 5px at 5px 5px, var(--heat) 98%, transparent), radial-gradient(circle 5px at 23px 5px, var(--line) 98%, transparent), radial-gradient(circle 5px at 41px 5px, var(--line) 98%, transparent)
+    }
+
+    .intro .term {
+      border-color: var(--heat);
+      box-shadow: 0 0 34px #ff7a2933
+    }
+
+    .in-view {
+      animation: reveal .6s cubic-bezier(.2, .8, .2, 1)
+    }
+
+    /* tool and lesson pages */
+    .wrap>section.pane {
+      padding: 0;
+      background: #252233ee;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-top: 28px;
+      scroll-margin-top: 70px
+    }
+
+    .bar {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 14px;
+      font: .75rem var(--mono);
+      color: var(--mute)
+    }
+
+    .bar i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--line)
+    }
+
+    .bar i:first-child {
+      background: var(--heat)
+    }
+
+    .bar span {
+      margin-left: 8px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      min-width: 0
+    }
+
+    .pane>.in {
+      padding: 4px 18px 18px
+    }
+
+    .pane h2::before {
+      content: "> ";
+      font-family: var(--mono)
+    }
+
+    .wrap>nav {
+      position: sticky;
+      top: 3px;
+      z-index: 4;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      background: var(--bg);
+      padding: 10px 0
+    }
+
+    .wrap>nav a {
+      flex: none
+    }
+
+    .wrap>nav a.on {
+      background: var(--heat);
+      color: var(--bg);
+      font-weight: 700
+    }
+
+    .pane pre {
+      position: relative;
+      padding-top: 36px;
+      border-left: 3px solid var(--heat);
+      white-space: pre;
+      word-break: normal
+    }
+
+    .copy {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font: .7rem var(--mono);
+      background: var(--card);
+      color: var(--heat);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 10px
+    }
+
+    .pane tbody tr {
+      transition: background .2s, translate .2s
+    }
+
+    .pane tbody tr:hover {
+      background: #ff7a291f;
+      translate: -6px 0
+    }
+
+    .demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0
+    }
+
+    .demo>* {
+      min-width: 0
+    }
+
+    .radar {
+      width: min(100%, 240px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      justify-self: center;
+      position: relative;
+      border: 2px solid var(--heat);
+      overflow: hidden;
+      box-shadow: 0 0 40px #ff7a2933;
+      background: repeating-radial-gradient(circle, transparent 0 37px, #ff7a2940 38px 39px), var(--code)
+    }
+
+    .radar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(transparent 0 290deg, #ff7a2999 360deg);
+      animation: spin 3s linear infinite
+    }
+
+    .shell {
+      background: var(--code);
+      border: 1px solid var(--heat);
+      border-radius: 10px;
+      direction: ltr;
+      text-align: left;
+      padding: 14px 16px;
+      font: .85rem/1.9 var(--mono);
+      min-height: 9.5em;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      box-shadow: 0 0 30px #ff7a2922
+    }
+
+    .shell small {
+      color: var(--mute)
+    }
+
+    .cur {
+      display: inline-block;
+      width: .6em;
+      height: 1.1em;
+      background: var(--heat);
+      vertical-align: middle;
+      animation: blink 1s steps(1) infinite
+    }
+
+    @keyframes g1 {
+
+      0%,
+      92%,
+      100% {
+        opacity: 0
+      }
+
+      93% {
+        opacity: .8;
+        translate: -5px 2px;
+        clip-path: inset(0 0 60% 0)
+      }
+
+      96% {
+        opacity: .8;
+        translate: 4px -2px;
+        clip-path: inset(55% 0 0 0)
+      }
+    }
+
+    @keyframes g2 {
+
+      0%,
+      93%,
+      100% {
+        opacity: 0
+      }
+
+      94% {
+        opacity: .7;
+        translate: 5px 0;
+        clip-path: inset(40% 0 30% 0)
+      }
+
+      97% {
+        opacity: .7;
+        translate: -4px 1px;
+        clip-path: inset(10% 0 70% 0)
+      }
+    }
+
+    @keyframes spin {
+      to {
+        rotate: 360deg
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        translate: 0 36px
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+      }
+
+      #rain,
+      #boot {
+        display: none
+      }
+    }
+  </style>
+  <style>
+    /* one identity per tool page: its own stage and its own section style */
+    .stage {
+      margin: 24px 0;
+      background: var(--code);
+      border: 1px solid var(--heat);
+      border-radius: 12px;
+      padding: 16px;
+      direction: ltr;
+      font: .85rem/1.7 var(--mono);
+      box-shadow: 0 0 34px #ff7a2922;
+      min-width: 0
+    }
+
+    .stage .note {
+      color: var(--mute);
+      font-size: .72rem;
+      display: block;
+      margin-bottom: 8px
+    }
+
+    .on-hit {
+      color: var(--bg) !important;
+      background: var(--heat) !important;
+      box-shadow: 0 0 14px var(--heat)
+    }
+
+    /* nmap: radar + port map, HUD corners */
+    .t-nmap .hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 20px;
+      align-items: center
+    }
+
+    .ports {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px
+    }
+
+    .ports span {
+      border: 1px solid var(--line);
+      text-align: center;
+      padding: 6px 0;
+      color: var(--mute);
+      transition: .3s;
+      font-size: .75rem
+    }
+
+    .t-nmap .wrap>section.pane {
+      border-radius: 0;
+      border-color: transparent;
+      background:
+        linear-gradient(var(--heat), var(--heat)) top left/22px 2px, linear-gradient(var(--heat), var(--heat)) top left/2px 22px,
+        linear-gradient(var(--heat), var(--heat)) bottom right/22px 2px, linear-gradient(var(--heat), var(--heat)) bottom right/2px 22px, #252233ee;
+      background-repeat: no-repeat
+    }
+
+    /* strings: hex dump, sections as file offsets */
+    .dump {
+      white-space: pre;
+      overflow-x: auto;
+      color: var(--mute);
+      font-size: clamp(.62rem, 2.6vw, .85rem)
+    }
+
+    .dump b {
+      font-weight: 400;
+      border-radius: 2px;
+      transition: .3s
+    }
+
+    .t-strings .wrap>section.pane {
+      border-radius: 0;
+      border: 0;
+      border-left: 4px solid var(--heat);
+      background: repeating-linear-gradient(transparent 0 27px, #ffffff06 27px 28px), #201e2c
+    }
+
+    .t-strings .bar {
+      border-bottom-style: dashed;
+      color: var(--heat)
+    }
+
+    .t-strings .bar i {
+      display: none
+    }
+
+    /* cyberchef: recipe pipeline */
+    .pipe {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0
+    }
+
+    .pipe .box {
+      width: 100%;
+      max-width: 520px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      background: var(--card);
+      overflow-wrap: anywhere;
+      transition: .3s;
+      min-height: 2.9em
+    }
+
+    .pipe .op {
+      width: auto;
+      min-width: 200px;
+      border: 2px dashed var(--heat);
+      color: var(--heat);
+      font-weight: 700
+    }
+
+    .wire {
+      width: 3px;
+      height: 26px;
+      background: repeating-linear-gradient(var(--heat) 0 6px, transparent 6px 12px);
+      animation: flow .6s linear infinite
+    }
+
+    .t-cyberchef main,
+    .t-cyberchef .wrap {
+      counter-reset: step
+    }
+
+    .t-cyberchef .wrap>.pane {
+      counter-increment: step;
+      position: relative;
+      border-radius: 22px;
+      overflow: visible;
+      margin-top: 46px
+    }
+
+    .t-cyberchef .wrap>.pane::before {
+      content: "";
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      width: 3px;
+      height: 46px;
+      background: repeating-linear-gradient(var(--heat) 0 6px, transparent 6px 12px);
+      animation: flow .6s linear infinite
+    }
+
+    .t-cyberchef .bar {
+      justify-content: center
+    }
+
+    .t-cyberchef .bar i {
+      display: none
+    }
+
+    .t-cyberchef .bar span::before {
+      content: "step " counter(step) " · ";
+      color: var(--heat)
+    }
+
+    /* gobuster: brute force tree */
+    .words {
+      color: var(--mute);
+      height: 1.8em;
+      overflow: hidden
+    }
+
+    .words em {
+      color: var(--fg);
+      font-style: normal
+    }
+
+    .tree {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      min-height: 11em
+    }
+
+    .tree li {
+      animation: found .4s ease-out
+    }
+
+    .tree li::before {
+      content: "├── ";
+      color: var(--line)
+    }
+
+    .tree li b {
+      color: var(--ok)
+    }
+
+    .meter {
+      height: 6px;
+      background: var(--card);
+      margin-top: 8px
+    }
+
+    .meter i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--heat)
+    }
+
+    .t-gobuster .wrap>.pane {
+      position: relative;
+      overflow: visible;
+      margin-inline-start: 26px;
+      border-radius: 4px
+    }
+
+    .t-gobuster .wrap>.pane::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      bottom: calc(100% - 20px);
+      right: -18px;
+      width: 18px;
+      border-right: 2px solid var(--heat);
+      border-bottom: 2px solid var(--heat);
+      height: 50px
+    }
+
+    .t-gobuster .bar i {
+      display: none
+    }
+
+    .t-gobuster .bar span::before {
+      content: "/";
+      color: var(--heat)
+    }
+
+    /* metasploit: lab attack diagram + console */
+    .net {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .node {
+      flex: none;
+      width: clamp(76px, 22vw, 120px);
+      border: 2px solid var(--heat);
+      border-radius: 10px;
+      text-align: center;
+      padding: 12px 4px;
+      background: var(--card);
+      transition: .3s;
+      font-size: .75rem
+    }
+
+    .node strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--heat)
+    }
+
+    .link {
+      flex: 1;
+      height: 2px;
+      background: var(--line);
+      position: relative;
+      min-width: 0
+    }
+
+    .link i {
+      position: absolute;
+      top: -5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--heat);
+      box-shadow: 0 0 12px var(--heat);
+      animation: packet 1.4s linear infinite
+    }
+
+    .log {
+      margin-top: 14px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      min-height: 10.5em
+    }
+
+    .t-metasploit .wrap>section.pane {
+      border-radius: 0;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--heat);
+      background: #13111cf2
+    }
+
+    .t-metasploit .bar i {
+      display: none
+    }
+
+    .t-metasploit .bar span::before {
+      content: "msf6 > ";
+      color: var(--heat)
+    }
+
+    .t-metasploit .win h2::before,
+    .t-metasploit .pane h2::before {
+      content: "[*] "
+    }
+
+    @keyframes flow {
+      to {
+        background-position: 0 12px
+      }
+    }
+
+    @keyframes found {
+      from {
+        opacity: 0;
+        translate: -20px 0
+      }
+    }
+
+    @keyframes packet {
+      from {
+        left: 0
+      }
+
+      to {
+        left: calc(100% - 12px)
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-<header><a href="../../../index.html#tools">← رجوع للأدوات</a><h1>أداة strings</h1><p>طلّع النصوص المستخبية من أي ملف</p></header>
-<nav><a href="#intro">يعني ايه strings؟</a><a href="#install">التثبيت</a><a href="#syntax">شكل الأمر</a><a href="#options">أهم الاختيارات</a><a href="#grep">مع grep</a><a href="#ctf">طريقة الشغل في CTF</a><a href="#practice">جرّب بنفسك</a><a href="#limits">لو مالقتش حاجة</a><a href="#quiz">اختبر نفسك</a></nav>
-<section id="intro"><h2>يعني ايه strings؟</h2><p>أداة بتطلع النصوص اللي تتقري من أي ملف: برنامج، صورة، dump. افتراضياً بتعرض كل 4 حروف مطبوعة ورا بعض أو أكتر. أول حاجة تجربها في تحديات Forensics و Reverse.</p></section>
-<section id="install"><h2>التثبيت</h2><pre>sudo pacman -S binutils    # Arch / CachyOS
+  <div class="wrap">
+    <header><a href="../../../index.html#tools">← رجوع للأدوات</a>
+      <h1>أداة strings</h1>
+      <p>طلّع النصوص المستخبية من أي ملف</p>
+    </header>
+    <nav><a href="#intro">يعني ايه strings؟</a><a href="#install">التثبيت</a><a href="#syntax">شكل الأمر</a><a
+        href="#options">أهم الاختيارات</a><a href="#grep">مع grep</a><a href="#ctf">طريقة الشغل في CTF</a><a
+        href="#practice">جرّب بنفسك</a><a href="#limits">لو مالقتش حاجة</a><a href="#quiz">اختبر نفسك</a></nav>
+    <section id="intro">
+      <h2>يعني ايه strings؟</h2>
+      <p>أداة بتطلع النصوص اللي تتقري من أي ملف: برنامج، صورة، dump. افتراضياً بتعرض كل 4 حروف مطبوعة ورا بعض أو أكتر.
+        أول حاجة تجربها في تحديات Forensics و Reverse.</p>
+    </section>
+    <section id="install">
+      <h2>التثبيت</h2>
+      <pre>sudo pacman -S binutils    # Arch / CachyOS
 sudo apt install binutils  # Debian / Kali / Ubuntu
 sudo dnf install binutils  # Fedora
-strings --version</pre></section>
-<section id="syntax"><h2>شكل الأمر</h2><pre>strings [options] &lt;file&gt;</pre><div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل ايه</th></tr></thead><tbody><tr><td><code>strings file.bin</code></td><td>كل النصوص</td></tr><tr><td><code>strings a.jpg b.png</code></td><td>أكتر من ملف</td></tr><tr><td><code>cat file | strings</code></td><td>من الـ pipe</td></tr></tbody></table></div></section>
-<section id="options"><h2>أهم الاختيارات</h2><div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل ايه</th></tr></thead><tbody><tr><td><code>-n 8</code></td><td>أقل طول للنص 8 حروف</td></tr><tr><td><code>-a</code></td><td>افحص الملف كله</td></tr><tr><td><code>-d</code></td><td>أقسام البيانات بس (ملفات object)</td></tr><tr><td><code>-t x</code></td><td>مكان كل نص بالـ hex</td></tr><tr><td><code>-t d</code></td><td>المكان بالـ decimal</td></tr><tr><td><code>-f</code></td><td>اسم الملف قبل كل سطر</td></tr><tr><td><code>-e l</code></td><td>UTF-16 little-endian (شائع في ويندوز)</td></tr><tr><td><code>-e b</code></td><td>UTF-16 big-endian</td></tr><tr><td><code>-e L / -e B</code></td><td>UTF-32</td></tr><tr><td><code>-e S</code></td><td>حروف 8-bit</td></tr><tr><td><code>-w</code></td><td>اعتبر المسافات والسطور الجديدة جزء من النص</td></tr></tbody></table></div></section>
-<section id="grep"><h2>مع grep</h2><pre>strings file.bin | grep &quot;RF{&quot;
+strings --version</pre>
+    </section>
+    <section id="syntax">
+      <h2>شكل الأمر</h2>
+      <pre>strings [options] &lt;file&gt;</pre>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>الأمر</th>
+              <th>بيعمل ايه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>strings file.bin</code></td>
+              <td>كل النصوص</td>
+            </tr>
+            <tr>
+              <td><code>strings a.jpg b.png</code></td>
+              <td>أكتر من ملف</td>
+            </tr>
+            <tr>
+              <td><code>cat file | strings</code></td>
+              <td>من الـ pipe</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="options">
+      <h2>أهم الاختيارات</h2>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>الأمر</th>
+              <th>بيعمل ايه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>-n 8</code></td>
+              <td>أقل طول للنص 8 حروف</td>
+            </tr>
+            <tr>
+              <td><code>-a</code></td>
+              <td>افحص الملف كله</td>
+            </tr>
+            <tr>
+              <td><code>-d</code></td>
+              <td>أقسام البيانات بس (ملفات object)</td>
+            </tr>
+            <tr>
+              <td><code>-t x</code></td>
+              <td>مكان كل نص بالـ hex</td>
+            </tr>
+            <tr>
+              <td><code>-t d</code></td>
+              <td>المكان بالـ decimal</td>
+            </tr>
+            <tr>
+              <td><code>-f</code></td>
+              <td>اسم الملف قبل كل سطر</td>
+            </tr>
+            <tr>
+              <td><code>-e l</code></td>
+              <td>UTF-16 little-endian (شائع في ويندوز)</td>
+            </tr>
+            <tr>
+              <td><code>-e b</code></td>
+              <td>UTF-16 big-endian</td>
+            </tr>
+            <tr>
+              <td><code>-e L / -e B</code></td>
+              <td>UTF-32</td>
+            </tr>
+            <tr>
+              <td><code>-e S</code></td>
+              <td>حروف 8-bit</td>
+            </tr>
+            <tr>
+              <td><code>-w</code></td>
+              <td>اعتبر المسافات والسطور الجديدة جزء من النص</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="grep">
+      <h2>مع grep</h2>
+      <pre>strings file.bin | grep &quot;RF{&quot;
 strings file.bin | grep -i -E &quot;flag|pass|key|token&quot;
 strings -n 6 file.bin | less
 strings file.bin | grep -E &quot;https?://&quot;
 strings -t x file.bin | grep &quot;RF{&quot;
-strings *.png | grep &quot;RF{&quot;</pre></section>
-<section id="ctf"><h2>طريقة الشغل في CTF</h2><p><b>1.</b> اعرف نوع الملف:</p><pre>file mystery</pre><p><b>2.</b> دوّر على الـ flag، بالترميز العادي و UTF-16:</p><pre>strings mystery | grep &quot;RF{&quot;
-strings -e l mystery | grep &quot;RF{&quot;</pre><p><b>3.</b> لو شفت Base64، فكه:</p><pre>echo &#x27;UkZ7ZXhhbXBsZX0=&#x27; | base64 -d    # RF{example}</pre></section>
-<section id="practice"><h2>جرّب بنفسك</h2><pre>printf &#x27;\x00\x01RF{found_me}\x00\x02&#x27; &gt; test.bin
-strings test.bin</pre><p>المفروض يطلعلك <code>RF{found_me}</code>.</p></section>
-<section id="limits"><h2>لو مالقتش حاجة</h2><p><code>strings</code> مابتفكش ضغط ولا تشفير. جرّب:</p><div class="tw"><table><thead><tr><th>الأمر</th><th>بيعمل ايه</th></tr></thead><tbody><tr><td><code>exiftool photo.jpg</code></td><td>بيانات الصورة (metadata)</td></tr><tr><td><code>binwalk file</code></td><td>ملفات مستخبية جوه ملف</td></tr><tr><td><code>xxd file | less</code></td><td>البايتات نفسها</td></tr></tbody></table></div><p class="warn">ماتشغّلش ملف مش عارف مصدره. ولو هتشغّله، يبقى جوه VM معزولة.</p></section>
-<section id="quiz"><h2>اختبر نفسك</h2><details><summary>ازاي تطلع النصوص الأطول من 10 حروف؟</summary><p><code>strings -n 10 file</code></p></details><details><summary>ازاي تعرف مكان النص في الملف؟</summary><p><code>strings -t x file</code></p></details><p>للمزيد: <code>man strings</code>.</p></section>
-</div>
-<script>
-(()=>{
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const make=(tag,props={})=>Object.assign(document.createElement(tag),props);
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const page=location.pathname.split('/').pop()||'index.html';
+strings *.png | grep &quot;RF{&quot;</pre>
+    </section>
+    <section id="ctf">
+      <h2>طريقة الشغل في CTF</h2>
+      <p><b>1.</b> اعرف نوع الملف:</p>
+      <pre>file mystery</pre>
+      <p><b>2.</b> دوّر على الـ flag، بالترميز العادي و UTF-16:</p>
+      <pre>strings mystery | grep &quot;RF{&quot;
+strings -e l mystery | grep &quot;RF{&quot;</pre>
+      <p><b>3.</b> لو شفت Base64، فكه:</p>
+      <pre>echo &#x27;UkZ7ZXhhbXBsZX0=&#x27; | base64 -d    # RF{example}</pre>
+    </section>
+    <section id="practice">
+      <h2>جرّب بنفسك</h2>
+      <pre>printf &#x27;\x00\x01RF{found_me}\x00\x02&#x27; &gt; test.bin
+strings test.bin</pre>
+      <p>المفروض يطلعلك <code>RF{found_me}</code>.</p>
+    </section>
+    <section id="limits">
+      <h2>لو مالقتش حاجة</h2>
+      <p><code>strings</code> مابتفكش ضغط ولا تشفير. جرّب:</p>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>الأمر</th>
+              <th>بيعمل ايه</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>exiftool photo.jpg</code></td>
+              <td>بيانات الصورة (metadata)</td>
+            </tr>
+            <tr>
+              <td><code>binwalk file</code></td>
+              <td>ملفات مستخبية جوه ملف</td>
+            </tr>
+            <tr>
+              <td><code>xxd file | less</code></td>
+              <td>البايتات نفسها</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="warn">ماتشغّلش ملف مش عارف مصدره. ولو هتشغّله، يبقى جوه VM معزولة.</p>
+    </section>
+    <section id="quiz">
+      <h2>اختبر نفسك</h2>
+      <details>
+        <summary>ازاي تطلع النصوص الأطول من 10 حروف؟</summary>
+        <p><code>strings -n 10 file</code></p>
+      </details>
+      <details>
+        <summary>ازاي تعرف مكان النص في الملف؟</summary>
+        <p><code>strings -t x file</code></p>
+      </details>
+      <p>للمزيد: <code>man strings</code>.</p>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      const page = location.pathname.split('/').pop() || 'index.html';
 
-// progress bar
-const bar=make('div',{id:'progress'});document.body.append(bar);
+      // progress bar
+      const bar = make('div', { id: 'progress' }); document.body.append(bar);
 
-// boot screen: home page only, once per visit
-let booted=false;try{booted=sessionStorage.getItem('rf-boot')}catch(e){}
-if(!calm&&!booted&&document.getElementById('v-home')&&!location.hash){
-  const b=make('div',{id:'boot'});b.onclick=()=>b.classList.add('off');document.body.append(b);
-  try{sessionStorage.setItem('rf-boot','1')}catch(e){}
-  (async()=>{for(const l of ['[*] booting rootforge...','[*] loading challenges','[+] forge is hot','[+] access granted','','> click to skip']){b.textContent+=l+'\n';await wait(240)}await wait(300);b.classList.add('off')})();
-}
+      // boot screen: home page only, once per visit
+      let booted = false; try { booted = sessionStorage.getItem('rf-boot') } catch (e) { }
+      if (!calm && !booted && document.getElementById('v-home') && !location.hash) {
+        const b = make('div', { id: 'boot' }); b.onclick = () => b.classList.add('off'); document.body.append(b);
+        try { sessionStorage.setItem('rf-boot', '1') } catch (e) { }
+        (async () => { for (const l of ['[*] booting rootforge...', '[*] loading challenges', '[+] forge is hot', '[+] access granted', '', '> click to skip']) { b.textContent += l + '\n'; await wait(240) } await wait(300); b.classList.add('off') })();
+      }
 
-// glitch headings (plain text only)
-document.querySelectorAll('h1').forEach(h=>{if(!h.children.length){h.classList.add('glitch');h.dataset.t=h.textContent}});
+      // glitch headings (plain text only)
+      document.querySelectorAll('h1').forEach(h => { if (!h.children.length) { h.classList.add('glitch'); h.dataset.t = h.textContent } });
 
-// tool and lesson pages: terminal windows, demo shell, copy buttons
-const sections=[...document.querySelectorAll('.wrap>section[id]:not([id^="v-"])')];
-if(sections.length){
-  const name=page.replace('.html','');
-  sections.forEach(s=>{
-    const top=make('div',{className:'bar'});
-    top.append(make('i'),make('i'),make('i'),make('span',{textContent:'root@forge:~/'+name+'/'+s.id}));
-    const inner=make('div',{className:'in'});inner.append(...s.childNodes);
-    s.append(top,inner);s.classList.add('pane');
-  });
-  document.querySelectorAll('.pane pre').forEach(p=>{
-    const text=p.textContent,b=make('button',{className:'copy',textContent:'copy'});
-    b.onclick=()=>navigator.clipboard.writeText(text).then(()=>{b.textContent='copied ✓';setTimeout(()=>b.textContent='copy',1200)},()=>b.textContent='select manually');
-    p.append(b);
-  });
-  const demos={
-    linux:['ls -la','-rwxr-xr-x  script.sh'],
-    networks:['ping -c 1 127.0.0.1','1 packets transmitted, 1 received'],
-    'path-beginner':['cat roadmap.txt','linux > network > general > crypto'],
-    'path-web':['cat roadmap.txt','http > devtools > owasp > tools']
-  };
-  const d=demos[name],nav=document.querySelector('.wrap>nav');
-  if(d&&nav){
-    const box=make('div',{className:'demo'}),shell=make('div',{className:'shell'}),cur=make('span',{className:'cur'});
-    shell.append(make('small',{textContent:'# example output, nothing is run\n'}),cur);
-    box.append(shell);nav.before(box);
-    const type=async s=>cur.before(s);
-    (async()=>{
-      await type('$ ');
-      if(calm){await type(d[0])}else for(const ch of d[0]){await type(ch);await wait(45)}
-      for(const l of d.slice(1)){if(!calm)await wait(350);await type('\n'+l)}
+      // tool and lesson pages: terminal windows, demo shell, copy buttons
+      const sections = [...document.querySelectorAll('.wrap>section[id]:not([id^="v-"])')];
+      if (sections.length) {
+        const name = page.replace('.html', '');
+        sections.forEach(s => {
+          const top = make('div', { className: 'bar' });
+          top.append(make('i'), make('i'), make('i'), make('span', { textContent: 'root@forge:~/' + name + '/' + s.id }));
+          const inner = make('div', { className: 'in' }); inner.append(...s.childNodes);
+          s.append(top, inner); s.classList.add('pane');
+        });
+        document.querySelectorAll('.pane pre').forEach(p => {
+          const text = p.textContent, b = make('button', { className: 'copy', textContent: 'copy' });
+          b.onclick = () => navigator.clipboard.writeText(text).then(() => { b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'copy', 1200) }, () => b.textContent = 'select manually');
+          p.append(b);
+        });
+        const demos = {
+          linux: ['ls -la', '-rwxr-xr-x  script.sh'],
+          networks: ['ping -c 1 127.0.0.1', '1 packets transmitted, 1 received'],
+          'path-beginner': ['cat roadmap.txt', 'linux > network > general > crypto'],
+          'path-web': ['cat roadmap.txt', 'http > devtools > owasp > tools']
+        };
+        const d = demos[name], nav = document.querySelector('.wrap>nav');
+        if (d && nav) {
+          const box = make('div', { className: 'demo' }), shell = make('div', { className: 'shell' }), cur = make('span', { className: 'cur' });
+          shell.append(make('small', { textContent: '# example output, nothing is run\n' }), cur);
+          box.append(shell); nav.before(box);
+          const type = async s => cur.before(s);
+          (async () => {
+            await type('$ ');
+            if (calm) { await type(d[0]) } else for (const ch of d[0]) { await type(ch); await wait(45) }
+            for (const l of d.slice(1)) { if (!calm) await wait(350); await type('\n' + l) }
+          })();
+        }
+      }
+
+      // reveal on scroll (content is visible even if this never runs)
+      if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); seen.unobserve(e.target); e.target.addEventListener('animationend', () => e.target.classList.remove('in-view'), { once: true }) } }));
+        document.querySelectorAll('.pane,.card,.steps li,blockquote,.cta,.intro .term').forEach(n => seen.observe(n));
+      }
+
+      // scroll progress and active section link
+      const links = [...document.querySelectorAll('.wrap>nav a[href^="#"]')];
+      addEventListener('scroll', () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+        let id = ''; sections.forEach(s => { if (s.getBoundingClientRect().top < 140) id = s.id });
+        links.forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+      }, { passive: true });
+
+      // code rain
+      if (!calm) {
+        const c = make('canvas', { id: 'rain' }); c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
+        const x = c.getContext('2d'), set = '01<>{}$#/'; let drops = [];
+        const size = () => { c.width = innerWidth; c.height = innerHeight; drops = Array.from({ length: Math.ceil(c.width / 18) }, () => Math.random() * c.height / 18) };
+        size(); addEventListener('resize', size);
+        setInterval(() => {
+          if (document.hidden) return;
+          x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.14)'; x.fillRect(0, 0, c.width, c.height);
+          x.globalCompositeOperation = 'source-over'; x.fillStyle = '#ff7a29'; x.font = '14px monospace';
+          drops.forEach((y, i) => { x.fillText(set[Math.floor(Math.random() * set.length)], i * 18, y * 18); drops[i] = y * 18 > c.height && Math.random() > .975 ? 0 : y + 1 });
+        }, 75);
+      }
     })();
-  }
-}
+  </script>
+  <script>
+    (() => {
+      const name = location.pathname.split('/').pop().replace('.html', '');
+      const nav = document.querySelector('.wrap>nav');
+      if (!nav) return;
+      document.body.classList.add('t-' + name);
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n };
+      const add = (p, ...k) => { p.append(...k); return p };
+      const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+      const stage = make('div', 'stage'); add(stage, make('span', 'note', '# animated example, nothing is run')); nav.before(stage);
+      // repeat an animation; run it once when motion is reduced
+      const loop = async f => { do { await f(); await wait(2600) } while (!calm) };
 
-// reveal on scroll (content is visible even if this never runs)
-if('IntersectionObserver' in window){
-  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-view');seen.unobserve(e.target);e.target.addEventListener('animationend',()=>e.target.classList.remove('in-view'),{once:true})}}));
-  document.querySelectorAll('.pane,.card,.steps li,blockquote,.cta,.intro .term').forEach(n=>seen.observe(n));
-}
-
-// scroll progress and active section link
-const links=[...document.querySelectorAll('.wrap>nav a[href^="#"]')];
-addEventListener('scroll',()=>{
-  const max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.width=(max>0?scrollY/max*100:0)+'%';
-  let id='';sections.forEach(s=>{if(s.getBoundingClientRect().top<140)id=s.id});
-  links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
-},{passive:true});
-
-// code rain
-if(!calm){
-  const c=make('canvas',{id:'rain'});c.setAttribute('aria-hidden','true');document.body.prepend(c);
-  const x=c.getContext('2d'),set='01<>{}$#/';let drops=[];
-  const size=()=>{c.width=innerWidth;c.height=innerHeight;drops=Array.from({length:Math.ceil(c.width/18)},()=>Math.random()*c.height/18)};
-  size();addEventListener('resize',size);
-  setInterval(()=>{
-    if(document.hidden)return;
-    x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.14)';x.fillRect(0,0,c.width,c.height);
-    x.globalCompositeOperation='source-over';x.fillStyle='#ff7a29';x.font='14px monospace';
-    drops.forEach((y,i)=>{x.fillText(set[Math.floor(Math.random()*set.length)],i*18,y*18);drops[i]=y*18>c.height&&Math.random()>.975?0:y+1});
-  },75);
-}
-})();
-</script>
-<script>
-(()=>{
-const name=location.pathname.split('/').pop().replace('.html','');
-const nav=document.querySelector('.wrap>nav');
-if(!nav)return;
-document.body.classList.add('t-'+name);
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-const add=(p,...k)=>{p.append(...k);return p};
-const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
-const stage=make('div','stage');add(stage,make('span','note','# animated example, nothing is run'));nav.before(stage);
-// repeat an animation; run it once when motion is reduced
-const loop=async f=>{do{await f();await wait(2600)}while(!calm)};
-
-const scenes={
-nmap(){
-  const radar=make('div','radar'),ports=make('div','ports'),list=[21,22,23,25,53,80,110,139,143,443,445,993,3306,3389,5432,6379,8000,8080];
-  const cells=list.map(p=>make('span','',p));ports.append(...cells);
-  const out=make('div','','');
-  stage.append(add(make('div','hud'),radar,ports),out);
-  loop(async()=>{cells.forEach(c=>c.classList.remove('on-hit'));
-    for(let i=0;i<cells.length;i++){out.textContent='scanning port '+list[i]+'/tcp';if([22,80,445,3306].includes(list[i]))cells[i].classList.add('on-hit');await wait(140)}
-    out.textContent='4 open ports found (example)'});
-},
-strings(){
-  const lines=['\x00\x7fELF\x02\x01\x00\x00','\x9a\x11/lib64\x00\x83','\x00\x04\xf1RF{found_me}\x00','\x8c\x02\xaapassword\x00\x13\x00','\x00\x00\x1bGCC 14.2\x00\x99'];
-  const dump=make('div','dump'),words=['ELF','/lib64','RF{found_me}','password','GCC 14.2'],marks=[];
-  lines.forEach((l,i)=>{
-    const hex=[...l.padEnd(16,'\0')].slice(0,16).map(c=>c.charCodeAt(0).toString(16).padStart(2,'0'));
-    const ascii=[...l.padEnd(16,'\0')].slice(0,16).map(c=>{const n=c.charCodeAt(0);return n>31&&n<127?c:'.'}).join('');
-    const at=ascii.indexOf(words[i]),hit=make('b','',words[i]);marks.push(hit);
-    dump.append((i*16).toString(16).padStart(4,'0')+'  '+hex.slice(0,8).join(' ')+'\n      '+hex.slice(8).join(' ')+'   |'+ascii.slice(0,at),hit,ascii.slice(at+words[i].length)+'|\n');
-  });
-  const out=make('div','','$ strings mystery');stage.append(dump,out);
-  loop(async()=>{marks.forEach(m=>m.classList.remove('on-hit'));out.textContent='$ strings mystery';
-    for(const m of marks){await wait(600);m.classList.add('on-hit');out.textContent+='\n'+m.textContent;out.style.whiteSpace='pre-wrap'}});
-},
-cyberchef(){
-  const box=c=>make('div','box'+(c?' '+c:'')),wire=()=>make('div','wire');
-  const input=box(),op1=box('op'),mid=box(),op2=box('op'),out=box();
-  stage.append(add(make('div','pipe'),input,wire(),op1,wire(),mid,wire(),op2,wire(),out));
-  loop(async()=>{
-    [mid,out].forEach(n=>{n.textContent='';n.classList.remove('on-hit')});
-    input.textContent='NTI0NjdiNjg2OTdk';op1.textContent='From Base64';op2.textContent='From Hex';
-    await wait(900);mid.textContent='52467b68697d';await wait(900);out.textContent='RF{hi}';out.classList.add('on-hit');
-  });
-},
-gobuster(){
-  const words=make('div','words'),tree=make('ul','tree'),meter=make('div','meter'),fill=make('i');meter.append(fill);
-  stage.append(words,meter,make('div','','http://lab.local/'),tree);
-  const tries=['backup','test','admin','old','img','uploads','dev','secret','api','tmp','login','robots.txt'];
-  const hits={admin:301,uploads:301,login:200,'robots.txt':200};
-  loop(async()=>{tree.replaceChildren();
-    for(let i=0;i<tries.length;i++){const w=tries[i];words.replaceChildren('trying  ',make('em','','/'+w));fill.style.width=(i+1)/tries.length*100+'%';
-      if(hits[w])add(tree,add(make('li','','/'+w+'  '),make('b','','Status: '+hits[w])));await wait(330)}
-    words.textContent='finished (example)'});
-},
-metasploit(){
-  const node=(icon,label)=>add(make('div','node'),make('strong','',icon),make('span','',label));
-  const me=node('>_','your VM'),target=node('[ ]','lab VM'),link=add(make('div','link'),make('i')),log=make('div','log');
-  stage.append(add(make('div','net'),me,link,target),log);
-  const steps=['msf6 > search vsftpd','msf6 > use exploit/unix/ftp/vsftpd_234_backdoor','msf6 > set RHOSTS <lab-ip>','msf6 > run','[*] sending...','[+] session 1 opened (example)'];
-  loop(async()=>{log.textContent='';target.classList.remove('on-hit');
-    for(const s of steps){log.textContent+=s+'\n';await wait(700)}target.classList.add('on-hit')});
-}
-};
-if(scenes[name])scenes[name]();else stage.remove();
-})();
-</script>
+      const scenes = {
+        nmap() {
+          const radar = make('div', 'radar'), ports = make('div', 'ports'), list = [21, 22, 23, 25, 53, 80, 110, 139, 143, 443, 445, 993, 3306, 3389, 5432, 6379, 8000, 8080];
+          const cells = list.map(p => make('span', '', p)); ports.append(...cells);
+          const out = make('div', '', '');
+          stage.append(add(make('div', 'hud'), radar, ports), out);
+          loop(async () => {
+            cells.forEach(c => c.classList.remove('on-hit'));
+            for (let i = 0; i < cells.length; i++) { out.textContent = 'scanning port ' + list[i] + '/tcp'; if ([22, 80, 445, 3306].includes(list[i])) cells[i].classList.add('on-hit'); await wait(140) }
+            out.textContent = '4 open ports found (example)'
+          });
+        },
+        strings() {
+          const lines = ['\x00\x7fELF\x02\x01\x00\x00', '\x9a\x11/lib64\x00\x83', '\x00\x04\xf1RF{found_me}\x00', '\x8c\x02\xaapassword\x00\x13\x00', '\x00\x00\x1bGCC 14.2\x00\x99'];
+          const dump = make('div', 'dump'), words = ['ELF', '/lib64', 'RF{found_me}', 'password', 'GCC 14.2'], marks = [];
+          lines.forEach((l, i) => {
+            const hex = [...l.padEnd(16, '\0')].slice(0, 16).map(c => c.charCodeAt(0).toString(16).padStart(2, '0'));
+            const ascii = [...l.padEnd(16, '\0')].slice(0, 16).map(c => { const n = c.charCodeAt(0); return n > 31 && n < 127 ? c : '.' }).join('');
+            const at = ascii.indexOf(words[i]), hit = make('b', '', words[i]); marks.push(hit);
+            dump.append((i * 16).toString(16).padStart(4, '0') + '  ' + hex.slice(0, 8).join(' ') + '\n      ' + hex.slice(8).join(' ') + '   |' + ascii.slice(0, at), hit, ascii.slice(at + words[i].length) + '|\n');
+          });
+          const out = make('div', '', '$ strings mystery'); stage.append(dump, out);
+          loop(async () => {
+            marks.forEach(m => m.classList.remove('on-hit')); out.textContent = '$ strings mystery';
+            for (const m of marks) { await wait(600); m.classList.add('on-hit'); out.textContent += '\n' + m.textContent; out.style.whiteSpace = 'pre-wrap' }
+          });
+        },
+        cyberchef() {
+          const box = c => make('div', 'box' + (c ? ' ' + c : '')), wire = () => make('div', 'wire');
+          const input = box(), op1 = box('op'), mid = box(), op2 = box('op'), out = box();
+          stage.append(add(make('div', 'pipe'), input, wire(), op1, wire(), mid, wire(), op2, wire(), out));
+          loop(async () => {
+            [mid, out].forEach(n => { n.textContent = ''; n.classList.remove('on-hit') });
+            input.textContent = 'NTI0NjdiNjg2OTdk'; op1.textContent = 'From Base64'; op2.textContent = 'From Hex';
+            await wait(900); mid.textContent = '52467b68697d'; await wait(900); out.textContent = 'RF{hi}'; out.classList.add('on-hit');
+          });
+        },
+        gobuster() {
+          const words = make('div', 'words'), tree = make('ul', 'tree'), meter = make('div', 'meter'), fill = make('i'); meter.append(fill);
+          stage.append(words, meter, make('div', '', 'http://lab.local/'), tree);
+          const tries = ['backup', 'test', 'admin', 'old', 'img', 'uploads', 'dev', 'secret', 'api', 'tmp', 'login', 'robots.txt'];
+          const hits = { admin: 301, uploads: 301, login: 200, 'robots.txt': 200 };
+          loop(async () => {
+            tree.replaceChildren();
+            for (let i = 0; i < tries.length; i++) {
+              const w = tries[i]; words.replaceChildren('trying  ', make('em', '', '/' + w)); fill.style.width = (i + 1) / tries.length * 100 + '%';
+              if (hits[w]) add(tree, add(make('li', '', '/' + w + '  '), make('b', '', 'Status: ' + hits[w]))); await wait(330)
+            }
+            words.textContent = 'finished (example)'
+          });
+        },
+        metasploit() {
+          const node = (icon, label) => add(make('div', 'node'), make('strong', '', icon), make('span', '', label));
+          const me = node('>_', 'your VM'), target = node('[ ]', 'lab VM'), link = add(make('div', 'link'), make('i')), log = make('div', 'log');
+          stage.append(add(make('div', 'net'), me, link, target), log);
+          const steps = ['msf6 > search vsftpd', 'msf6 > use exploit/unix/ftp/vsftpd_234_backdoor', 'msf6 > set RHOSTS <lab-ip>', 'msf6 > run', '[*] sending...', '[+] session 1 opened (example)'];
+          loop(async () => {
+            log.textContent = ''; target.classList.remove('on-hit');
+            for (const s of steps) { log.textContent += s + '\n'; await wait(700) } target.classList.add('on-hit')
+          });
+        }
+      };
+      if (scenes[name]) scenes[name](); else stage.remove();
+    })();
+  </script>
 </body>
+
 </html>
