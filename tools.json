@@ -33,5 +33,19 @@
     "cat": "Exploitation",
     "file": "assets/learn/tools/metasploit.html",
     "desc": "الأساسيات على لاب آمن"
+  },
+  {
+    "id": "t6",
+    "title": "اداة Burp Suite",
+    "cat": "Web",
+    "file": "assets/learn/tools/burp.html",
+    "desc": "اعترض الطلبات وعدّلها"
+  },
+  {
+    "id": "t7",
+    "title": "اداة Wireshark",
+    "cat": "Network",
+    "file": "assets/learn/tools/wireshark.html",
+    "desc": "حلل الباكتات والشبكة"
   }
 ]

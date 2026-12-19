@@ -58,10 +58,10 @@ function render() {
       el('p', { textContent: c.desc })
     ];
     if (c.blob) parts.push(el('pre', { textContent: c.blob }));
-    if (c.page) parts.push(el('a', { href: c.page, className: 'download', target: '_blank', textContent: '🚀 افتح صفحة التحدي' }));
+    if (c.page) parts.push(el('a', { href: c.page, className: 'download', target: '_blank', textContent: ' افتح صفحة التحدي' }));
     if (c.file) {
       if (isImage(c.file)) parts.push(el('img', { src: c.file, className: 'ch-img', alt: c.title }));
-      parts.push(el('a', { href: c.file, className: 'download', download: '', target: '_blank', textContent: isImage(c.file) ? '📥 تحميل الصورة' : '📥 تحميل الملف' }));
+      parts.push(el('a', { href: c.file, className: 'download', download: '', target: '_blank', textContent: isImage(c.file) ? 'تحميل الصورة' : 'تحميل الملف' }));
     }
     parts.push(el('details', {}, el('summary', { textContent: 'تلميح' }), el('p', { textContent: c.hint })), form, msg);
     const card = el('article', { className: 'tile' + (done ? ' done' : '') }, ...parts);
